@@ -52,6 +52,11 @@
 		qcom,dwc-usb3-msm-tx-fifo-size = <27696>;
 		qcom,pm-qos-latency = <61>; /* CPU0-WFI-LVL latency +1 */
 
+		interconnects = <&aggre1_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
+			<&aggre1_noc MASTER_USB3_0 &config_noc SLAVE_IPA_CFG>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
+		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
+
 		dwc3@a600000 {
 			compatible = "snps,dwc3";
 			reg = <0x0a600000 0xcd00>;
@@ -67,11 +72,6 @@
 			maximum-speed = "super-speed";
 			dr_mode = "drd";
 		};
-
-		interconnects = <&aggre1_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
-			<&aggre1_noc MASTER_USB3_0 &config_noc SLAVE_IPA_CFG>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
-		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
 	};
 
 	/* Primary USB port related High Speed PHY */
