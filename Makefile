@@ -700,6 +700,7 @@ drivers-y	:= drivers/ sound/
 drivers-$(CONFIG_SAMPLES) += samples/
 drivers-$(CONFIG_NET) += net/
 drivers-y	+= virt/
+drivers-y	+= techpack/
 libs-y		:= lib/
 endif # KBUILD_EXTMOD
 
