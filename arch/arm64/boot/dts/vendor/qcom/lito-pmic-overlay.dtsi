@@ -437,10 +437,4 @@
 	vconn-supply = <&smb5_vconn>;
 };
 
-&usb0 {
-	extcon = <&pm7250b_pdphy>, <&eud>;
-};
-
-&usb_qmp_dp_phy {
-	extcon = <&pm7250b_pdphy>;
-};
+/* usb0 / usb_qmp_dp_phy extcon omitted until qpnp-smb5 is ported */
