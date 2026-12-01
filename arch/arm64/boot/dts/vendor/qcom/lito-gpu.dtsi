@@ -386,6 +386,7 @@
 
 	kgsl_msm_iommu: qcom,kgsl-iommu@3da0000 {
 		compatible = "qcom,kgsl-smmu-v2";
+		vddcx-supply = <&gpu_cx_gdsc>;
 
 		reg = <0x03da0000 0x10000>;
 		/* CB5(ATOS) & CB5/6/7 are protected by HYP */
