@@ -427,6 +427,19 @@ static const struct llcc_slice_config crow_data[] =  {
 	{LLCC_WRTCH,    31,   0, 1, 1, 0x00,     0x0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 };
 
+static const struct llcc_slice_config lito_data[] =  {
+	{LLCC_CPUSS,     1, 1536, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 1, 0},
+	{LLCC_AUDIO,     6, 1024, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_MDM,       8,  512, 2, 0, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_GPUHTW,   11,  256, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_GPU,      12, 1024, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_DISP,     16, 1536, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_MDMPNG,   21, 1024, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_AUDHW,    22, 1024, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_NPU,      23,  512, 2, 0, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+	{LLCC_MDMVPE,   29,  128, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
+};
+
 static const struct llcc_slice_config kona_data[] =  {
 	{LLCC_CPUSS,     1, 3072, 1, 1, 0xFFF, 0x0, 0, 0, 0, 1, 1, 0},
 	{LLCC_VIDSC0,    2,  512, 3, 1, 0xFFF, 0x0, 0, 0, 0, 1, 0, 0},
@@ -558,6 +571,11 @@ static const struct qcom_llcc_config kalama_cfg = {
 static const struct qcom_llcc_config crow_cfg = {
 	.sct_data   = crow_data,
 	.size       = ARRAY_SIZE(crow_data),
+};
+
+static const struct qcom_llcc_config lito_cfg = {
+	.sct_data	= lito_data,
+	.size		= ARRAY_SIZE(lito_data),
 };
 
 static const struct qcom_llcc_config kona_cfg = {
@@ -1330,6 +1348,7 @@ static const struct of_device_id qcom_llcc_of_match[] = {
 	{ .compatible = "qcom,waipio-llcc", .data = &waipio_cfg },
 	{ .compatible = "qcom,diwali-llcc", .data = &diwali_cfg },
 	{ .compatible = "qcom,kalama-llcc", .data = &kalama_cfg },
+	{ .compatible = "qcom,lito-llcc", .data = &lito_cfg },
 	{ .compatible = "qcom,kona-llcc", .data = &kona_cfg },
 	{ .compatible = "qcom,cinder-llcc", .data = &cinder_cfg },
 	{ .compatible = "qcom,lemans-llcc", .data = &lemans_cfg },
