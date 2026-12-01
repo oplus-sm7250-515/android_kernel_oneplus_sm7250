@@ -1300,9 +1300,7 @@
 	qcom,platform-te-gpio = <&tlmm 10 0>;
 	qcom,platform-reset-gpio = <&pm8150l_gpios 3 0>;
 	qcom,ulps-enabled;
-	qcom,dsi-select-clocks = "mux_byte_clk0", "mux_pixel_clk0",
-				"src_byte_clk0", "src_pixel_clk0",
-				"shadow_byte_clk0", "shadow_pixel_clk0";
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	oplus,mdss-dsi-vendor-name = "AMS644VK04";
 	oplus,mdss-dsi-manufacture = "samsung1024";
 	qcom,mdss-dsi-dc-backlight-level = <520>;

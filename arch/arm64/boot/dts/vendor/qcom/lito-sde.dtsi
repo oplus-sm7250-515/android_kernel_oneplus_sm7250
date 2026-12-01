@@ -1,3 +1,4 @@
+#include <dt-bindings/interconnect/qcom,lito.h>
 #include <dt-bindings/clock/mdss-7nm-pll-clk.h>
 
 &soc {
@@ -13,6 +14,13 @@
 			"regdma_phys",
 			"sid_phys",
 			"swfuse_phys";
+
+		interconnects =
+			<&mmss_noc MASTER_MDP0 &mc_virt SLAVE_EBI1>,
+			<&mmss_noc MASTER_MDP1 &mc_virt SLAVE_EBI1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_DISPLAY_CFG>;
+		interconnect-names = "qcom,sde-data-bus0", "qcom,sde-data-bus1", "qcom,sde-reg-bus";
+		qcom,sde-reg-bus,vectors-KBps = <0 0>, <0 76800>, <0 150000>, <0 300000>;
 
 		clocks =
 			<&gcc GCC_DISP_AHB_CLK>,
@@ -212,6 +220,7 @@
 
 		qcom,sde-sspp-dma-blocks {
 			dgm@0 {
+				cell-index = <0>;
 				qcom,sde-dma-igc = <0x400 0x00050000>;
 				qcom,sde-dma-gc = <0x600 0x00050000>;
 				qcom,sde-dma-inverse-pma;
@@ -219,6 +228,7 @@
 			};
 
 			dgm@1 {
+				cell-index = <1>;
 				qcom,sde-dma-igc = <0x1400 0x00050000>;
 				qcom,sde-dma-gc = <0x600 0x00050000>;
 				qcom,sde-dma-inverse-pma;
@@ -237,23 +247,6 @@
 			qcom,sde-dspp-pcc = <0x1700 0x00040000>;
 			qcom,sde-dspp-gc = <0x17c0 0x00010008>;
 			qcom,sde-dspp-dither = <0x82c 0x00010007>;
-		};
-
-		smmu_sde_unsec: qcom,smmu_sde_unsec_cb {
-			compatible = "qcom,smmu_sde_unsec";
-			iommus = <&apps_smmu 0xb40 0x402>;
-			qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
-			qcom,iommu-faults = "non-fatal";
-			qcom,iommu-earlymap; /* for cont-splash */
-		};
-
-		smmu_sde_sec: qcom,smmu_sde_sec_cb {
-			compatible = "qcom,smmu_sde_sec";
-			iommus = <&apps_smmu 0xb41 0x0>,
-				 <&apps_smmu 0xf41 0x0>;
-			qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
-			qcom,iommu-faults = "non-fatal";
-			qcom,iommu-vmid = <0xa>;
 		};
 
 		/* data and reg bus scale settings */
@@ -313,6 +306,24 @@
 		};
 	};
 
+	smmu_sde_unsec: qcom,smmu_sde_unsec_cb {
+		compatible = "qcom,smmu_sde_unsec";
+		iommus = <&apps_smmu 0xb40 0x402>;
+		qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
+		qcom,iommu-faults = "non-fatal";
+		qcom,iommu-earlymap; /* for cont-splash */
+	};
+
+	smmu_sde_sec: qcom,smmu_sde_sec_cb {
+		compatible = "qcom,smmu_sde_sec";
+		iommus = <&apps_smmu 0xb41 0x0>,
+			 <&apps_smmu 0xf41 0x0>;
+		qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
+		qcom,iommu-faults = "non-fatal";
+		qcom,iommu-vmid = <0xa>;
+	};
+
+
 	sde_rscc: qcom,sde_rscc {
 		cell-index = <0>;
 		compatible = "qcom,sde-rsc";
@@ -328,6 +339,16 @@
 			<&dispcc DISP_CC_MDSS_NON_GDSC_AHB_CLK>,
 			<&dispcc DISP_CC_MDSS_RSCC_AHB_CLK>;
 		clock-names = "vsync_clk", "gdsc_clk", "iface_clk";
+
+		interconnects =
+			<&mmss_noc MASTER_MDP0_DISP &gem_noc SLAVE_LLCC_DISP>,
+			<&mmss_noc MASTER_MDP1_DISP &gem_noc SLAVE_LLCC_DISP>,
+			<&mc_virt MASTER_LLCC_DISP &mc_virt SLAVE_EBI1_DISP>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_DISPLAY_CFG>;
+		interconnect-names = "qcom,sde-data-bus0", "qcom,sde-data-bus1",
+				     "qcom,sde-ebi-bus", "qcom,sde-reg-bus";
+		qcom,sde-reg-bus,vectors-KBps = <0 0>, <0 76800>, <0 150000>, <0 300000>;
+		qcom,msm-bus,active-only;
 
 		/* data and reg bus scale settings */
 		qcom,sde-data-bus {
@@ -640,10 +661,17 @@
 	mdss_dsi_phy0: qcom,mdss_dsi_phy0 {
 		compatible = "qcom,dsi-phy-v4.1";
 		label = "dsi-phy-0";
+		pll-label = "dsi_pll_5nm";
+		#clock-cells = <1>;
 		cell-index = <0>;
 		reg = <0xae94400 0x800>,
-			<0xae94200 0x100>;
-		reg-names = "dsi_phy", "dyn_refresh_base";
+			<0xae94200 0x100>,
+			<0xae94900 0x280>,
+			<0xaf03000 0x8>;
+		reg-names = "dsi_phy", "dyn_refresh_base", "pll_base", "gdsc_base";
+		memory-region = <&dfps_data_memory>;
+		qcom,dsi-pll-ssc-en;
+		qcom,dsi-pll-ssc-mode = "down-spread";
 		vdda-0p9-supply = <&L5A>;
 		qcom,platform-strength-ctrl = [55 03
 						55 03
@@ -673,10 +701,16 @@
 	mdss_dsi_phy1: qcom,mdss_dsi_phy1 {
 		compatible = "qcom,dsi-phy-v4.1";
 		label = "dsi-phy-1";
+		pll-label = "dsi_pll_5nm";
+		#clock-cells = <1>;
 		cell-index = <1>;
 		reg = <0xae96400 0x800>,
-			<0xae96200 0x100>;
-		reg-names = "dsi_phy", "dyn_refresh_base";
+			<0xae96200 0x100>,
+			<0xae96900 0x280>,
+			<0xaf03000 0x8>;
+		reg-names = "dsi_phy", "dyn_refresh_base", "pll_base", "gdsc_base";
+		qcom,dsi-pll-ssc-en;
+		qcom,dsi-pll-ssc-mode = "down-spread";
 		vdda-0p9-supply = <&L5A>;
 		qcom,platform-strength-ctrl = [55 03
 						55 03
