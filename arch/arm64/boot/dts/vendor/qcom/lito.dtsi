@@ -1803,49 +1803,6 @@
 			<0 0>,
 			<0 0>;
 
-		qcom,msm-bus,name = "ufshc_mem";
-		qcom,msm-bus,num-cases = <22>;
-		qcom,msm-bus,num-paths = <2>;
-		qcom,msm-bus,vectors-KBps =
-		/*
-		 * During HS G3 UFS runs at nominal voltage corner, vote
-		 * higher bandwidth to push other buses in the data path
-		 * to run at nominal to achieve max throughput.
-		 * 4GBps pushes BIMC to run at nominal.
-		 * 200MBps pushes CNOC to run at nominal.
-		 * Vote for half of this bandwidth for HS G3 1-lane.
-		 * For max bandwidth, vote high enough to push the buses
-		 * to run in turbo voltage corner.
-		 */
-		<123 512 0 0>, <1 757 0 0>,          /* No vote */
-		<123 512 922 0>, <1 757 1000 0>,     /* PWM G1 */
-		<123 512 1844 0>, <1 757 1000 0>,    /* PWM G2 */
-		<123 512 3688 0>, <1 757 1000 0>,    /* PWM G3 */
-		<123 512 7376 0>, <1 757 1000 0>,    /* PWM G4 */
-		<123 512 1844 0>, <1 757 1000 0>,    /* PWM G1 L2 */
-		<123 512 3688 0>, <1 757 1000 0>,    /* PWM G2 L2 */
-		<123 512 7376 0>, <1 757 1000 0>,    /* PWM G3 L2 */
-		<123 512 14752 0>, <1 757 1000 0>,   /* PWM G4 L2 */
-		<123 512 127796 0>, <1 757 1000 0>,  /* HS G1 RA */
-		<123 512 255591 0>, <1 757 1000 0>,  /* HS G2 RA */
-		<123 512 2097152 0>, <1 757 102400 0>,  /* HS G3 RA */
-		<123 512 255591 0>, <1 757 1000 0>,  /* HS G1 RA L2 */
-		<123 512 511181 0>, <1 757 1000 0>,  /* HS G2 RA L2 */
-		<123 512 4194304 0>, <1 757 204800 0>, /* HS G3 RA L2 */
-		<123 512 149422 0>, <1 757 1000 0>,  /* HS G1 RB */
-		<123 512 298189 0>, <1 757 1000 0>,  /* HS G2 RB */
-		<123 512 2097152 0>, <1 757 102400 0>,  /* HS G3 RB */
-		<123 512 298189 0>, <1 757 1000 0>,  /* HS G1 RB L2 */
-		<123 512 596378 0>, <1 757 1000 0>,  /* HS G2 RB L2 */
-		/* As UFS working in HS G3 RB L2 mode, aggregated
-		 * bandwidth (AB) should take care of providing
-		 * optimum throughput requested. However, as tested,
-		 * in order to scale up CNOC clock, instantaneous
-		 * bindwidth (IB) needs to be given a proper value too.
-		 */
-		<123 512 4194304 0>, <1 757 204800 409600>, /* HS G3 RB L2 */
-		<123 512 7643136 0>, <1 757 307200 0>; /* Max. bandwidth */
-
 		qcom,bus-vector-names = "MIN",
 		"PWM_G1_L1", "PWM_G2_L1", "PWM_G3_L1", "PWM_G4_L1",
 		"PWM_G1_L2", "PWM_G2_L2", "PWM_G3_L2", "PWM_G4_L2",
@@ -1869,6 +1826,37 @@
 		non-removable;
 
 		status = "disabled";
+
+		interconnects = <&aggre1_noc MASTER_UFS_MEM &mc_virt SLAVE_EBI1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_UFS_MEM_CFG>;
+		interconnect-names = "ufs-ddr", "cpu-ufs";
+
+		qcom,ufs-bus-bw,name = "ufshc_mem";
+		qcom,ufs-bus-bw,num-cases = <22>;
+		qcom,ufs-bus-bw,num-paths = <2>;
+		qcom,ufs-bus-bw,vectors-KBps =
+			<0 0>, <0 0>,
+			<922 0>, <1000 0>,
+			<1844 0>, <1000 0>,
+			<3688 0>, <1000 0>,
+			<7376 0>, <1000 0>,
+			<1844 0>, <1000 0>,
+			<3688 0>, <1000 0>,
+			<7376 0>, <1000 0>,
+			<14752 0>, <1000 0>,
+			<127796 0>, <1000 0>,
+			<255591 0>, <1000 0>,
+			<2097152 0>, <102400 0>,
+			<255591 0>, <1000 0>,
+			<511181 0>, <1000 0>,
+			<4194304 0>, <204800 0>,
+			<149422 0>, <1000 0>,
+			<298189 0>, <1000 0>,
+			<2097152 0>, <102400 0>,
+			<298189 0>, <1000 0>,
+			<596378 0>, <1000 0>,
+			<4194304 0>, <204800 409600>,
+			<7643136 0>, <307200 0>;
 	};
 
 	sdhc_1: sdhci@7c4000 {

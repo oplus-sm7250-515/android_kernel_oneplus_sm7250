@@ -52,32 +52,6 @@
 		qcom,dwc-usb3-msm-tx-fifo-size = <27696>;
 		qcom,pm-qos-latency = <61>; /* CPU0-WFI-LVL latency +1 */
 
-		qcom,msm-bus,name = "usb0";
-		qcom,msm-bus,num-cases = <4>;
-		qcom,msm-bus,num-paths = <3>;
-		qcom,msm-bus,vectors-KBps =
-			/*  suspend vote */
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_EBI_CH0 0 0>,
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_IPA_CFG 0 0>,
-			<MSM_BUS_MASTER_AMPSS_M0 MSM_BUS_SLAVE_USB3 0 0>,
-
-			/*  nominal vote */
-			<MSM_BUS_MASTER_USB3
-				MSM_BUS_SLAVE_EBI_CH0 1000000 2500000>,
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_IPA_CFG 0 2400>,
-			<MSM_BUS_MASTER_AMPSS_M0 MSM_BUS_SLAVE_USB3 0 40000>,
-
-			/*  svs vote */
-			<MSM_BUS_MASTER_USB3
-				MSM_BUS_SLAVE_EBI_CH0 240000 700000>,
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_IPA_CFG 0 2400>,
-			<MSM_BUS_MASTER_AMPSS_M0 MSM_BUS_SLAVE_USB3 0 40000>,
-
-			/*  min vote */
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_EBI_CH0 1 1>,
-			<MSM_BUS_MASTER_USB3 MSM_BUS_SLAVE_IPA_CFG 1 1>,
-			<MSM_BUS_MASTER_AMPSS_M0 MSM_BUS_SLAVE_USB3 1 1>;
-
 		dwc3@a600000 {
 			compatible = "snps,dwc3";
 			reg = <0x0a600000 0xcd00>;
@@ -93,6 +67,11 @@
 			maximum-speed = "super-speed";
 			dr_mode = "drd";
 		};
+
+		interconnects = <&aggre1_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
+			<&aggre1_noc MASTER_USB3_0 &config_noc SLAVE_IPA_CFG>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
+		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
 	};
 
 	/* Primary USB port related High Speed PHY */
