@@ -899,6 +899,16 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
 					SCALE_HW_CALIB_THERM_100K_PULLUP)
 	[ADC5_GPIO4_100K_PU]	= ADC5_CHAN_TEMP("gpio4_100k_pu", 0,
 					SCALE_HW_CALIB_THERM_100K_PULLUP)
+	[ADC5_VCOIN]		= ADC5_CHAN_VOLT("vcoin", 1,
+					SCALE_HW_CALIB_DEFAULT)
+	[0x32]			= ADC5_CHAN_TEMP("gpio1_30k_pu", 0,
+					SCALE_HW_CALIB_THERM_100K_PULLUP)
+	[0x33]			= ADC5_CHAN_TEMP("gpio2_30k_pu", 0,
+					SCALE_HW_CALIB_THERM_100K_PULLUP)
+	[0xb0]			= ADC5_CHAN_VOLT("v_i_int_ext", 0,
+					SCALE_HW_CALIB_DEFAULT)
+	[0xb4]			= ADC5_CHAN_VOLT("v_i_parallel", 0,
+					SCALE_HW_CALIB_DEFAULT)
 };
 
 static const struct adc5_channels adc7_chans_pmic[ADC5_MAX_CHANNEL] = {

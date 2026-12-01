@@ -162,7 +162,10 @@ static int bq27xxx_battery_i2c_probe(struct i2c_client *client,
 	if (num < 0)
 		return num;
 
-	name = devm_kasprintf(&client->dev, GFP_KERNEL, "%s-%d", id->name, num);
+	if (!strcmp(id->name, "bq27541-battery"))
+		name = devm_kstrdup(&client->dev, "battery", GFP_KERNEL);
+	else
+		name = devm_kasprintf(&client->dev, GFP_KERNEL, "%s-%d", id->name, num);
 	if (!name)
 		goto err_mem;
 
@@ -250,6 +253,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
 	{ "bq27530", BQ27530 },
 	{ "bq27531", BQ27531 },
 	{ "bq27541", BQ27541 },
+	{ "bq27541-battery", BQ27411 },
 	{ "bq27542", BQ27542 },
 	{ "bq27546", BQ27546 },
 	{ "bq27742", BQ27742 },
@@ -287,6 +291,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
 	{ .compatible = "ti,bq27530" },
 	{ .compatible = "ti,bq27531" },
 	{ .compatible = "ti,bq27541" },
+	{ .compatible = "oplus,bq27541-battery" },
 	{ .compatible = "ti,bq27542" },
 	{ .compatible = "ti,bq27546" },
 	{ .compatible = "ti,bq27742" },
