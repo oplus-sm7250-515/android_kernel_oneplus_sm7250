@@ -51,6 +51,7 @@
 
 		gfx_0_tbu: gfx_0_tbu@3dc5000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x3dc5000 0x1000>,
 				<0x3dc2200 0x8>;
 			reg-names = "base", "status-reg";
@@ -60,6 +61,7 @@
 
 		gfx_1_tbu: gfx_1_tbu@3dc9000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x3dc9000 0x1000>,
 				<0x3dc2208 0x8>;
 			reg-names = "base", "status-reg";
@@ -198,6 +200,7 @@
 
 		anoc_1_tbu: anoc_1_tbu@15185000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x15185000 0x1000>,
 				<0x15182200 0x8>;
 			reg-names = "base", "status-reg";
@@ -218,6 +221,7 @@
 
 		anoc_2_tbu: anoc_2_tbu@15189000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x15189000 0x1000>,
 				<0x15182208 0x8>;
 			reg-names = "base", "status-reg";
@@ -238,6 +242,7 @@
 
 		mnoc_hf_0_tbu: mnoc_hf_0_tbu@1518d000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x1518D000 0x1000>,
 				<0x15182210 0x8>;
 			reg-names = "base", "status-reg";
@@ -260,6 +265,7 @@
 
 		mnoc_hf_1_tbu: mnoc_hf_1_tbu@15191000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x15191000 0x1000>,
 				<0x15182218 0x8>;
 			reg-names = "base", "status-reg";
@@ -282,6 +288,7 @@
 
 		mnoc_sf_0_tbu: mnoc_sf_0_tbu@15195000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x15195000 0x1000>,
 				<0x15182220 0x8>;
 			reg-names = "base", "status-reg";
@@ -304,6 +311,7 @@
 
 		adsp_tbu: adsp_tbu@15199000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x15199000 0x1000>,
 				<0x15182228 0x8>;
 			reg-names = "base", "status-reg";
@@ -324,6 +332,7 @@
 
 		compute_dsp_0_tbu: compute_dsp_0_tbu@1519d000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x1519D000 0x1000>,
 				<0x15182230 0x8>;
 			reg-names = "base", "status-reg";
@@ -344,6 +353,7 @@
 
 		compute_dsp_1_tbu: compute_dsp_1_tbu@151a1000 {
 			compatible = "qcom,qsmmuv500-tbu";
+			qcom,iova-width = <36>;
 			reg = <0x151A1000 0x1000>,
 				<0x15182238 0x8>;
 			reg-names = "base", "status-reg";

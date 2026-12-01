@@ -514,7 +514,7 @@
 		};
 
 		/* global autoconfigured region for contiguous allocations */
-		linux,cma {
+		linux_cma: linux,cma {
 			compatible = "shared-dma-pool";
 			alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
 			reusable;
@@ -529,7 +529,12 @@
 		bootargs = "rcupdate.rcu_expedited=1 rcu_nocbs=0-7 earlycon=msm_geni_serial,0x888000 kpti=off";
 	};
 
-	soc: soc { };
+	soc: soc {
+		qcom_dma_iommu: qcom,iommu-dma {
+			compatible = "qcom,iommu-dma";
+			memory-region = <&linux_cma>;
+		};
+ };
 };
 
 &soc {
@@ -2033,6 +2038,9 @@
 			     <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
 		qcom,drv-count = <3>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
 
 		apps_rsc_drv2: drv@2 {
 			qcom,drv-id = <2>;
