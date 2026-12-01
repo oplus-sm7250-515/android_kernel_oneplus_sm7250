@@ -615,3 +615,7 @@ reserved_memory: &{/reserved-memory} {
 &pm8008_8 {
 	interrupts = <145 IRQ_TYPE_EDGE_RISING>;
 };
+
+&tlmm {
+	gpio-reserved-ranges = <0 4>, <59 4>;
+};
