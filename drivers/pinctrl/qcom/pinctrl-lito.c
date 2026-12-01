@@ -262,14 +262,14 @@ static const struct pinctrl_pin_desc lito_pins[] = {
 	PINCTRL_PIN(143, "GPIO_143"),
 	PINCTRL_PIN(144, "GPIO_144"),
 	PINCTRL_PIN(145, "GPIO_145"),
-	PINCTRL_PIN(146, "SDC1_RCLK"),
-	PINCTRL_PIN(147, "SDC1_CLK"),
-	PINCTRL_PIN(148, "SDC1_CMD"),
-	PINCTRL_PIN(149, "SDC1_DATA"),
-	PINCTRL_PIN(150, "SDC2_CLK"),
-	PINCTRL_PIN(151, "SDC2_CMD"),
-	PINCTRL_PIN(152, "SDC2_DATA"),
-	PINCTRL_PIN(153, "UFS_RESET"),
+	PINCTRL_PIN(146, "UFS_RESET"),
+	PINCTRL_PIN(147, "SDC1_RCLK"),
+	PINCTRL_PIN(148, "SDC1_CLK"),
+	PINCTRL_PIN(149, "SDC1_CMD"),
+	PINCTRL_PIN(150, "SDC1_DATA"),
+	PINCTRL_PIN(151, "SDC2_CLK"),
+	PINCTRL_PIN(152, "SDC2_CMD"),
+	PINCTRL_PIN(153, "SDC2_DATA"),
 };
 
 #define DECLARE_MSM_GPIO_PINS(pin) \
@@ -421,14 +421,14 @@ DECLARE_MSM_GPIO_PINS(143);
 DECLARE_MSM_GPIO_PINS(144);
 DECLARE_MSM_GPIO_PINS(145);
 
-static const unsigned int sdc1_rclk_pins[] = { 146 };
-static const unsigned int sdc1_clk_pins[] = { 147 };
-static const unsigned int sdc1_cmd_pins[] = { 148 };
-static const unsigned int sdc1_data_pins[] = { 149 };
-static const unsigned int sdc2_clk_pins[] = { 150 };
-static const unsigned int sdc2_cmd_pins[] = { 151 };
-static const unsigned int sdc2_data_pins[] = { 152 };
-static const unsigned int ufs_reset_pins[] = { 153 };
+static const unsigned int ufs_reset_pins[] = { 146 };
+static const unsigned int sdc1_rclk_pins[] = { 147 };
+static const unsigned int sdc1_clk_pins[] = { 148 };
+static const unsigned int sdc1_cmd_pins[] = { 149 };
+static const unsigned int sdc1_data_pins[] = { 150 };
+static const unsigned int sdc2_clk_pins[] = { 151 };
+static const unsigned int sdc2_cmd_pins[] = { 152 };
+static const unsigned int sdc2_data_pins[] = { 153 };
 
 enum lito_functions {
 	msm_mux_qup01,
@@ -1606,14 +1606,14 @@ static const struct msm_pingroup lito_groups[] = {
 			 0xB4004, 16),
 	[145] = PINGROUP(145, WEST, NA, NA, NA, NA, NA, NA, NA, NA, NA,
 			 0xB4004, 17),
-	[146] = SDC_QDSD_PINGROUP(sdc1_rclk, 0x5b8000, 15, 0),
-	[147] = SDC_QDSD_PINGROUP(sdc1_clk, 0x5b8000, 13, 6),
-	[148] = SDC_QDSD_PINGROUP(sdc1_cmd, 0x5b8000, 11, 3),
-	[149] = SDC_QDSD_PINGROUP(sdc1_data, 0x5b8000, 9, 0),
-	[150] = SDC_QDSD_PINGROUP(sdc2_clk, 0x1b7000, 14, 6),
-	[151] = SDC_QDSD_PINGROUP(sdc2_cmd, 0x1b7000, 11, 3),
-	[152] = SDC_QDSD_PINGROUP(sdc2_data, 0x1b7000, 9, 0),
-	[153] = UFS_RESET(ufs_reset, 0x5bc000),
+	[146] = UFS_RESET(ufs_reset, 0x5bc000),
+	[147] = SDC_QDSD_PINGROUP(sdc1_rclk, 0x5b8000, 15, 0),
+	[148] = SDC_QDSD_PINGROUP(sdc1_clk, 0x5b8000, 13, 6),
+	[149] = SDC_QDSD_PINGROUP(sdc1_cmd, 0x5b8000, 11, 3),
+	[150] = SDC_QDSD_PINGROUP(sdc1_data, 0x5b8000, 9, 0),
+	[151] = SDC_QDSD_PINGROUP(sdc2_clk, 0x1b7000, 14, 6),
+	[152] = SDC_QDSD_PINGROUP(sdc2_cmd, 0x1b7000, 11, 3),
+	[153] = SDC_QDSD_PINGROUP(sdc2_data, 0x1b7000, 9, 0),
 };
 
 static const struct msm_pinctrl_soc_data lito_pinctrl = {
@@ -1623,7 +1623,7 @@ static const struct msm_pinctrl_soc_data lito_pinctrl = {
 	.nfunctions = ARRAY_SIZE(lito_functions),
 	.groups = lito_groups,
 	.ngroups = ARRAY_SIZE(lito_groups),
-	.ngpios = 146,
+	.ngpios = 147,
 };
 
 static int lito_pinctrl_probe(struct platform_device *pdev)
@@ -1639,7 +1639,6 @@ static const struct of_device_id lito_pinctrl_of_match[] = {
 static struct platform_driver lito_pinctrl_driver = {
 	.driver = {
 		.name = "lito-pinctrl",
-		.owner = THIS_MODULE,
 		.of_match_table = lito_pinctrl_of_match,
 	},
 	.probe = lito_pinctrl_probe,
