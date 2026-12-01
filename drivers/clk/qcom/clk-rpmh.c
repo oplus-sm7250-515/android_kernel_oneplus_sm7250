@@ -541,6 +541,36 @@ static const struct clk_rpmh_desc clk_rpmh_sm8250 = {
 	.num_clks = ARRAY_SIZE(sm8250_rpmh_clocks),
 };
 
+DEFINE_CLK_RPMH_ARC(lito, bi_tcxo, bi_tcxo_ao, "xo.lvl", 0x3, 2);
+DEFINE_CLK_RPMH_VRM(lito, ln_bb_clk2, ln_bb_clk2_ao, "lnbclka2", 2);
+DEFINE_CLK_RPMH_VRM(lito, ln_bb_clk3, ln_bb_clk3_ao, "lnbclka3", 2);
+DEFINE_CLK_RPMH_VRM(lito, rf_clk1, rf_clk1_ao, "rfclkd1", 1);
+DEFINE_CLK_RPMH_VRM(lito, rf_clk2, rf_clk2_ao, "rfclkd2", 1);
+DEFINE_CLK_RPMH_VRM(lito, rf_clk3, rf_clk3_ao, "rfclkd3", 1);
+DEFINE_CLK_RPMH_VRM(lito, rf_clk4, rf_clk4_ao, "rfclkd4", 1);
+
+static struct clk_hw *lito_rpmh_clocks[] = {
+	[RPMH_CXO_CLK]		= &lito_bi_tcxo.hw,
+	[RPMH_CXO_CLK_A]	= &lito_bi_tcxo_ao.hw,
+	[RPMH_LN_BB_CLK2]	= &lito_ln_bb_clk2.hw,
+	[RPMH_LN_BB_CLK2_A]	= &lito_ln_bb_clk2_ao.hw,
+	[RPMH_LN_BB_CLK3]	= &lito_ln_bb_clk3.hw,
+	[RPMH_LN_BB_CLK3_A]	= &lito_ln_bb_clk3_ao.hw,
+	[RPMH_RF_CLK1]		= &lito_rf_clk1.hw,
+	[RPMH_RF_CLK1_A]	= &lito_rf_clk1_ao.hw,
+	[RPMH_RF_CLK2]		= &lito_rf_clk2.hw,
+	[RPMH_RF_CLK2_A]	= &lito_rf_clk2_ao.hw,
+	[RPMH_RF_CLK3]		= &lito_rf_clk3.hw,
+	[RPMH_RF_CLK3_A]	= &lito_rf_clk3_ao.hw,
+	[RPMH_RF_CLK4]		= &lito_rf_clk4.hw,
+	[RPMH_RF_CLK4_A]	= &lito_rf_clk4_ao.hw,
+};
+
+static const struct clk_rpmh_desc clk_rpmh_lito = {
+	.clks = lito_rpmh_clocks,
+	.num_clks = ARRAY_SIZE(lito_rpmh_clocks),
+};
+
 DEFINE_CLK_RPMH_VRM(sm8350, div_clk1, div_clk1_ao, "divclka1", 2);
 DEFINE_CLK_RPMH_VRM(sm8350, rf_clk4, rf_clk4_ao, "rfclka4", 1);
 DEFINE_CLK_RPMH_VRM(sm8350, rf_clk5, rf_clk5_ao, "rfclka5", 1);
@@ -878,6 +908,7 @@ static const struct of_device_id clk_rpmh_match_table[] = {
 	{ .compatible = "qcom,sdx55-rpmh-clk",  .data = &clk_rpmh_sdx55},
 	{ .compatible = "qcom,sm6350-rpmh-clk", .data = &clk_rpmh_sm6350},
 	{ .compatible = "qcom,sm8150-rpmh-clk", .data = &clk_rpmh_sm8150},
+	{ .compatible = "qcom,lito-rpmh-clk", .data = &clk_rpmh_lito},
 	{ .compatible = "qcom,sm8250-rpmh-clk", .data = &clk_rpmh_sm8250},
 	{ .compatible = "qcom,sm8350-rpmh-clk", .data = &clk_rpmh_sm8350},
 	{ .compatible = "qcom,waipio-rpmh-clk", .data = &clk_rpmh_waipio},
