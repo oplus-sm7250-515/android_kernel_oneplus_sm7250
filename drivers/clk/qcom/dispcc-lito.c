@@ -167,6 +167,8 @@ static struct clk_alpha_pll disp_cc_pll0 = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_cx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -240,6 +242,8 @@ static struct clk_rcg2 disp_cc_mdss_ahb_clk_src = {
 		.num_parents = 3,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -261,6 +265,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_byte2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -282,6 +288,8 @@ static struct clk_rcg2 disp_cc_mdss_byte1_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_byte2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -308,6 +316,8 @@ static struct clk_rcg2 disp_cc_mdss_dp_aux_clk_src = {
 		.num_parents = 2,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -336,6 +346,8 @@ static struct clk_rcg2 disp_cc_mdss_dp_crypto_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_GET_RATE_NOCACHE,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -366,6 +378,8 @@ static struct clk_rcg2 disp_cc_mdss_dp_link_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -387,6 +401,8 @@ static struct clk_rcg2 disp_cc_mdss_dp_pixel1_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_dp_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -407,6 +423,8 @@ static struct clk_rcg2 disp_cc_mdss_dp_pixel_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_dp_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -427,6 +445,8 @@ static struct clk_rcg2 disp_cc_mdss_esc0_clk_src = {
 		.parent_names = disp_cc_parent_names_0,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -446,6 +466,8 @@ static struct clk_rcg2 disp_cc_mdss_esc1_clk_src = {
 		.parent_names = disp_cc_parent_names_0,
 		.num_parents = 4,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -474,6 +496,8 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
 		.num_parents = 5,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -496,6 +520,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk0_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_pixel_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -517,6 +543,8 @@ static struct clk_rcg2 disp_cc_mdss_pclk1_clk_src = {
 		.num_parents = 4,
 		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
 		.ops = &clk_pixel_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -545,6 +573,8 @@ static struct clk_rcg2 disp_cc_mdss_rot_clk_src = {
 		.num_parents = 5,
 		.ops = &clk_rcg2_ops,
 		.flags = CLK_SET_RATE_PARENT,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -565,6 +595,8 @@ static struct clk_rcg2 disp_cc_mdss_vsync_clk_src = {
 		.parent_names = disp_cc_parent_names_2,
 		.num_parents = 2,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -588,6 +620,8 @@ static struct clk_rcg2 disp_cc_sleep_clk_src = {
 		.parent_names = disp_cc_parent_names_6,
 		.num_parents = 2,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -1097,10 +1131,16 @@ static const struct regmap_config disp_cc_lito_regmap_config = {
 	.fast_io = true,
 };
 
+static struct clk_vdd_class *disp_cc_lito_regulators[] = {
+	&vdd_cx,
+};
+
 static const struct qcom_cc_desc disp_cc_lito_desc = {
 	.config = &disp_cc_lito_regmap_config,
 	.clks = disp_cc_lito_clocks,
 	.num_clks = ARRAY_SIZE(disp_cc_lito_clocks),
+	.clk_regulators = disp_cc_lito_regulators,
+	.num_clk_regulators = ARRAY_SIZE(disp_cc_lito_regulators),
 };
 
 static const struct of_device_id disp_cc_lito_match_table[] = {
@@ -1129,14 +1169,6 @@ static int disp_cc_lito_probe(struct platform_device *pdev)
 	}
 	clk_put(clk);
 
-	vdd_cx.regulator[0] = devm_regulator_get(&pdev->dev, "vdd_cx");
-	if (IS_ERR(vdd_cx.regulator[0])) {
-		if (PTR_ERR(vdd_cx.regulator[0]) != -EPROBE_DEFER)
-			dev_err(&pdev->dev,
-				"Unable to get vdd_cx regulator\n");
-		return PTR_ERR(vdd_cx.regulator[0]);
-	}
-
 	clk_lucid_pll_configure(&disp_cc_pll0, regmap, &disp_cc_pll0_config);
 
 	ret = qcom_cc_really_probe(pdev, &disp_cc_lito_desc, regmap);
@@ -1149,11 +1181,17 @@ static int disp_cc_lito_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static void disp_cc_lito_sync_state(struct device *dev)
+{
+	qcom_cc_sync_state(dev, &disp_cc_lito_desc);
+}
+
 static struct platform_driver disp_cc_lito_driver = {
 	.probe = disp_cc_lito_probe,
 	.driver = {
 		.name = "lito-dispcc",
 		.of_match_table = disp_cc_lito_match_table,
+		.sync_state = disp_cc_lito_sync_state,
 	},
 };
 

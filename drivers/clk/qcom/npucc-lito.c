@@ -149,6 +149,8 @@ static struct clk_alpha_pll npu_cc_pll0 = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_cx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -206,6 +208,8 @@ static struct clk_alpha_pll npu_cc_pll1 = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_cx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -262,6 +266,8 @@ static struct clk_alpha_pll npu_q6ss_pll = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_cx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -320,6 +326,8 @@ static struct clk_rcg2 npu_cc_cal_hm0_clk_src = {
 		.num_parents = 6,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -365,6 +373,8 @@ static struct clk_rcg2 npu_cc_core_clk_src = {
 		.parent_names = npu_cc_parent_names_0,
 		.num_parents = 6,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -406,6 +416,8 @@ static struct clk_rcg2 npu_cc_lmh_clk_src = {
 		.parent_names = npu_cc_parent_names_0,
 		.num_parents = 6,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -459,6 +471,8 @@ static struct clk_rcg2 npu_dsp_core_clk_src = {
 		.num_parents = 3,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -1027,12 +1041,18 @@ static const struct regmap_config npu_qdsp6ss_pll_lito_regmap_config = {
 	.fast_io = true,
 };
 
+static struct clk_vdd_class *npu_cc_lito_regulators[] = {
+	&vdd_cx,
+};
+
 static const struct qcom_cc_desc npu_cc_lito_desc = {
 	.config = &npu_cc_lito_regmap_config,
 	.clks = npu_cc_lito_clocks,
 	.num_clks = ARRAY_SIZE(npu_cc_lito_clocks),
 	.resets = npu_cc_lito_resets,
 	.num_resets = ARRAY_SIZE(npu_cc_lito_resets),
+	.clk_regulators = npu_cc_lito_regulators,
+	.num_clk_regulators = ARRAY_SIZE(npu_cc_lito_regulators),
 };
 
 static const struct qcom_cc_desc npu_qdsp6ss_lito_desc = {
@@ -1076,13 +1096,13 @@ static int npu_cc_lito_fixup(struct platform_device *pdev)
 		npu_cc_pll1_config.alpha = 0x1555;
 
 		npu_cc_lmh_clk_src.freq_tbl = ftbl_npu_cc_lmh_clk_src_v2;
-		npu_cc_lmh_clk_src.clkr.hw.init->rate_max[VDD_LOW_L1] =
+		npu_cc_lmh_clk_src.clkr.vdd_data.rate_max[VDD_LOW_L1] =
 								200000000;
-		npu_cc_lmh_clk_src.clkr.hw.init->rate_max[VDD_NOMINAL] =
+		npu_cc_lmh_clk_src.clkr.vdd_data.rate_max[VDD_NOMINAL] =
 								285714286;
 
 		npu_cc_core_clk_src.freq_tbl = ftbl_npu_cc_core_clk_src_v2;
-		npu_cc_core_clk_src.clkr.hw.init->rate_max[VDD_NOMINAL] =
+		npu_cc_core_clk_src.clkr.vdd_data.rate_max[VDD_NOMINAL] =
 								400000000;
 	}
 
@@ -1132,15 +1152,6 @@ static int npu_cc_lito_probe(struct platform_device *pdev)
 {
 	int ret;
 
-	vdd_cx.regulator[0] = devm_regulator_get(&pdev->dev, "vdd_cx");
-	if (IS_ERR(vdd_cx.regulator[0])) {
-		ret = PTR_ERR(vdd_cx.regulator[0]);
-		if (ret != -EPROBE_DEFER)
-			dev_err(&pdev->dev, "Unable to get vdd_cx regulator, ret=%d\n",
-									ret);
-		return ret;
-	}
-
 	ret = npu_cc_lito_fixup(pdev);
 	if (ret)
 		return ret;
@@ -1172,11 +1183,17 @@ static int npu_cc_lito_probe(struct platform_device *pdev)
 
 }
 
+static void npu_cc_lito_sync_state(struct device *dev)
+{
+	qcom_cc_sync_state(dev, &npu_cc_lito_desc);
+}
+
 static struct platform_driver npu_cc_lito_driver = {
 	.probe = npu_cc_lito_probe,
 	.driver = {
 		.name = "lito_npucc",
 		.of_match_table = npu_cc_lito_match_table,
+		.sync_state = npu_cc_lito_sync_state,
 	},
 };
 

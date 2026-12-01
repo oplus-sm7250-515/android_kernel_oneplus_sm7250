@@ -91,6 +91,8 @@ static struct clk_alpha_pll gpu_cc_pll1 = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_mx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -122,6 +124,8 @@ static struct clk_rcg2 gpu_cc_gmu_clk_src = {
 		.num_parents = 6,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -308,10 +312,17 @@ static const struct regmap_config gpu_cc_lito_regmap_config = {
 	.fast_io = true,
 };
 
+static struct clk_vdd_class *gpu_cc_lito_regulators[] = {
+	&vdd_cx,
+	&vdd_mx,
+};
+
 static const struct qcom_cc_desc gpu_cc_lito_desc = {
 	.config = &gpu_cc_lito_regmap_config,
 	.clks = gpu_cc_lito_clocks,
 	.num_clks = ARRAY_SIZE(gpu_cc_lito_clocks),
+	.clk_regulators = gpu_cc_lito_regulators,
+	.num_clk_regulators = ARRAY_SIZE(gpu_cc_lito_regulators),
 };
 
 static const struct of_device_id gpu_cc_lito_match_table[] = {
@@ -339,22 +350,6 @@ static int gpu_cc_lito_probe(struct platform_device *pdev)
 	if (IS_ERR(regmap))
 		return PTR_ERR(regmap);
 
-	vdd_cx.regulator[0] = devm_regulator_get(&pdev->dev, "vdd_cx");
-	if (IS_ERR(vdd_cx.regulator[0])) {
-		if (PTR_ERR(vdd_cx.regulator[0]) != -EPROBE_DEFER)
-			dev_err(&pdev->dev,
-				"Unable to get vdd_cx regulator\n");
-		return PTR_ERR(vdd_cx.regulator[0]);
-	}
-
-	vdd_mx.regulator[0] = devm_regulator_get(&pdev->dev, "vdd_mx");
-	if (IS_ERR(vdd_mx.regulator[0])) {
-		if (PTR_ERR(vdd_mx.regulator[0]) != -EPROBE_DEFER)
-			dev_err(&pdev->dev,
-				"Unable to get vdd_mx regulator\n");
-		return PTR_ERR(vdd_mx.regulator[0]);
-	}
-
 	clk_lucid_pll_configure(&gpu_cc_pll1, regmap, &gpu_cc_pll1_config);
 
 	/* Recommended WAKEUP/SLEEP settings for the gpu_cc_cx_gmu_clk */
@@ -374,11 +369,17 @@ static int gpu_cc_lito_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static void gpu_cc_lito_sync_state(struct device *dev)
+{
+	qcom_cc_sync_state(dev, &gpu_cc_lito_desc);
+}
+
 static struct platform_driver gpu_cc_lito_driver = {
 	.probe = gpu_cc_lito_probe,
 	.driver = {
 		.name = "gpu_cc-lito",
 		.of_match_table = gpu_cc_lito_match_table,
+		.sync_state = gpu_cc_lito_sync_state,
 	},
 };
 

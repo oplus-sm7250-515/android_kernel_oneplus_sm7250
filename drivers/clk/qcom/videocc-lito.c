@@ -108,6 +108,8 @@ static struct clk_alpha_pll video_pll0 = {
 			.parent_names = (const char *[]){ "bi_tcxo" },
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_lucid_ops,
+		},
+		.vdd_data = {
 			.vdd_class = &vdd_cx,
 			.num_rate_max = VDD_NUM,
 			.rate_max = (unsigned long[VDD_NUM]) {
@@ -151,6 +153,8 @@ static struct clk_rcg2 video_cc_iris_clk_src = {
 		.num_parents = 5,
 		.flags = CLK_SET_RATE_PARENT,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -178,6 +182,8 @@ static struct clk_rcg2 video_cc_sleep_clk_src = {
 		.parent_names = video_cc_parent_names_1,
 		.num_parents = 2,
 		.ops = &clk_rcg2_ops,
+	},
+	.clkr.vdd_data = {
 		.vdd_class = &vdd_cx,
 		.num_rate_max = VDD_NUM,
 		.rate_max = (unsigned long[VDD_NUM]) {
@@ -391,12 +397,18 @@ static const struct regmap_config video_cc_lito_regmap_config = {
 	.fast_io = true,
 };
 
+static struct clk_vdd_class *video_cc_lito_regulators[] = {
+	&vdd_cx,
+};
+
 static const struct qcom_cc_desc video_cc_lito_desc = {
 	.config = &video_cc_lito_regmap_config,
 	.clks = video_cc_lito_clocks,
 	.num_clks = ARRAY_SIZE(video_cc_lito_clocks),
 	.resets = video_cc_lito_resets,
 	.num_resets = ARRAY_SIZE(video_cc_lito_resets),
+	.clk_regulators = video_cc_lito_regulators,
+	.num_clk_regulators = ARRAY_SIZE(video_cc_lito_regulators),
 };
 
 static const struct of_device_id video_cc_lito_match_table[] = {
@@ -422,15 +434,15 @@ static int video_multipipe_fixup(struct platform_device *pdev,
 		video_pll0_config.l = 0x14;
 		video_cc_iris_clk_src.freq_tbl =
 				ftbl_video_cc_iris_multipipe_clk_src;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_LOWER] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_LOWER] =
 				200000000;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_LOW] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_LOW] =
 				200000000;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_LOW_L1] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_LOW_L1] =
 				200000000;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_NOMINAL] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_NOMINAL] =
 				200000000;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_HIGH] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_HIGH] =
 				200000000;
 		return 0;
 	}
@@ -439,9 +451,9 @@ static int video_multipipe_fixup(struct platform_device *pdev,
 		video_pll0_config.l = 0x14;
 		video_cc_iris_clk_src.freq_tbl =
 				ftbl_video_cc_iris_fmax_clk_src;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_NOMINAL] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_NOMINAL] =
 				365000000;
-		video_cc_iris_clk_src.clkr.hw.init->rate_max[VDD_HIGH] =
+		video_cc_iris_clk_src.clkr.vdd_data.rate_max[VDD_HIGH] =
 				365000000;
 	}
 
@@ -468,13 +480,6 @@ static int video_cc_lito_probe(struct platform_device *pdev)
 	}
 	devm_clk_put(&pdev->dev, clk);
 
-	vdd_cx.regulator[0] = devm_regulator_get(&pdev->dev, "vdd_cx");
-	if (IS_ERR(vdd_cx.regulator[0])) {
-		if (PTR_ERR(vdd_cx.regulator[0]) != -EPROBE_DEFER)
-			dev_err(&pdev->dev, "Unable to get vdd_cx regulator\n");
-		return PTR_ERR(vdd_cx.regulator[0]);
-	}
-
 	ret = video_multipipe_fixup(pdev, regmap);
 	if (ret)
 		return ret;
@@ -492,11 +497,17 @@ static int video_cc_lito_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static void video_cc_lito_sync_state(struct device *dev)
+{
+	qcom_cc_sync_state(dev, &video_cc_lito_desc);
+}
+
 static struct platform_driver video_cc_lito_driver = {
 	.probe = video_cc_lito_probe,
 	.driver = {
 		.name = "lito-videocc",
 		.of_match_table = video_cc_lito_match_table,
+		.sync_state = video_cc_lito_sync_state,
 	},
 };
 
