@@ -594,7 +594,7 @@
 	};
 
 	pdc: interrupt-controller@b220000 {
-		compatible = "qcom,lito-pdc";
+		compatible = "qcom,lito-pdc", "qcom,pdc";
 		reg = <0xb220000 0x30000>, <0x17c000f0 0x60>;
 		qcom,pdc-ranges = <0 480 42>, <42 612 28>, <70 63 1>,
 				  <71 640 15>, <86 522 52>;
@@ -2121,7 +2121,7 @@
 	};
 
 	llcc: cache-controller@9200000 {
-		compatible = "qcom,llcc-v1";
+		compatible = "qcom,lito-llcc";
 		reg = <0x9200000 0xd0000> , <0x9600000 0x50000>;
 		reg-names = "llcc_base", "llcc_broadcast_base";
 		cap-based-alloc-and-pwr-collapse;
@@ -3756,7 +3756,7 @@
 #include "lito-regulators.dtsi"
 #include "lito-smp2p.dtsi"
 #include "lito-usb.dtsi"
-#include "lito-ion.dtsi"
+#include "lito-dma-heaps.dtsi"
 #include "lito-vidc.dtsi"
 #include "lito-bus.dtsi"
 #include "lito-gpu.dtsi"
