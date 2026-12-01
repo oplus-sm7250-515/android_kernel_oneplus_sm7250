@@ -37,4 +37,8 @@
 #define QMI_SLPI_INST_ID	0x53
 #define QMI_MODEM_NR_INST_ID	0x64
 
+#define QMI_BEAMER_W_THERM	26
+#define QMI_BEAMER_N_THERM	27
+#define QMI_BEAMER_E_THERM	28
+
 #endif

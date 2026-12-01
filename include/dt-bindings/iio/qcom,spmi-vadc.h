@@ -407,4 +407,32 @@
 #define ADC_SCALE_HW_CALIB_PM5_GEN3_BATT_ID_100K	24
 #define ADC_SCALE_HW_CALIB_PM5_GEN3_USB_IN_I		25
 
+#define ADC_AMUX_THM1_PU2			0x4d
+#define ADC_AMUX_THM2_PU2			0x4e
+#define ADC_GPIO3_PU2				0x54
+#define ADC_GPIO2_PU1				0x33
+#define ADC_DIE_TEMP				0x06
+#define ADC_AMUX_THM3_PU2			0x4f
+#define ADC_XO_THERM_PU2			0x4c
+#define ADC_GPIO4_PU2				0x55
+#define ADC_GPIO2_PU2				0x53
+#define ADC_VPH_PWR				0x83
+#define ADC_GPIO1_PU1				0x32
+#define ADC_REF_GND				0x00
+#define ADC_1P25VREF				0x01
+#define ADC_USB_IN_V_16				0x08
+#define ADC_USB_IN_I				0x07
+#define ADC_MID_CHG_DIV6			0x1e
+#define ADC_CHG_TEMP				0x09
+#define ADC_BAT_THERM_PU2			0x4a
+#define ADC_BAT_ID_PU2				0x4b
+#define ADC_VCOIN				0x85
+#define ADC_VBAT_SNS				0x84
+#define ADC_PARALLEL_ISENSE_VBAT_VDATA		0xb4
+#define ADC_INT_EXT_ISENSE_VBAT_VDATA		0xb0
+#define ADC_BAT_THERM_PU3			0x6a
+#define ADC_BAT_THERM_PU1			0x2a
+#define ADC_AMUX_THM2				0x0e
+
+#define ADC_SBUx				0x99
 #endif /* _DT_BINDINGS_QCOM_SPMI_VADC_H */
