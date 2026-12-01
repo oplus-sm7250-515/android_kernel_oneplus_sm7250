@@ -1389,13 +1389,14 @@ static struct clk_branch gcc_gpu_iref_clk = {
 
 static struct clk_branch gcc_gpu_memnoc_gfx_clk = {
 	.halt_reg = 0x7100c,
-	.halt_check = BRANCH_VOTED,
+	.halt_check = BRANCH_HALT_VOTED,
 	.clkr = {
 		.enable_reg = 0x7100c,
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "gcc_gpu_memnoc_gfx_clk",
 			.ops = &clk_branch2_ops,
+			.flags = CLK_DONT_HOLD_STATE,
 		},
 	},
 };
@@ -1409,6 +1410,7 @@ static struct clk_branch gcc_gpu_snoc_dvm_gfx_clk = {
 		.hw.init = &(struct clk_init_data){
 			.name = "gcc_gpu_snoc_dvm_gfx_clk",
 			.ops = &clk_branch2_ops,
+			.flags = CLK_DONT_HOLD_STATE,
 		},
 	},
 };
