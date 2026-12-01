@@ -12,6 +12,7 @@
 #include <dt-bindings/soc/qcom,dcc_v2.h>
 #include <dt-bindings/soc/qcom,ipcc.h>
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
+#include <dt-bindings/interconnect/qcom,icc.h>
 #include <dt-bindings/spmi/spmi.h>
 
 #define MHZ_TO_MBPS(mhz, w) ((mhz * 1000000 * w) / (1024 * 1024))
@@ -2057,9 +2058,8 @@
 			#clock-cells = <1>;
 		};
 
-		msm_bus_apps_rsc {
-			compatible = "qcom,msm-bus-rsc";
-			qcom,msm-bus-id = <MSM_BUS_RSC_APPS>;
+		apps_bcm_voter: bcm_voter {
+			compatible = "qcom,bcm-voter";
 		};
 
 		ufsphy_mem: ufsphy_mem@1d87000 {
@@ -2092,9 +2092,9 @@
 				  <WAKE_TCS    1>,
 				  <CONTROL_TCS 0>;
 
-		msm_bus_disp_rsc {
-			compatible = "qcom,msm-bus-rsc";
-			qcom,msm-bus-id = <MSM_BUS_RSC_DISP>;
+		disp_bcm_voter: bcm_voter {
+			compatible = "qcom,bcm-voter";
+			qcom,tcs-wait = <QCOM_ICC_TAG_AMC>;
 		};
 
 		sde_rsc_rpmh {
