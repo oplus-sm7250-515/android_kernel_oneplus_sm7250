@@ -243,23 +243,12 @@ static struct qcom_icc_node qxm_crypto = {
 	.links = { SLAVE_A2NOC_SNOC },
 };
 
-static struct qcom_icc_qosbox qxm_ipa_qos = {
-	.regs = icc_qnoc_qos_regs[ICC_QNOC_QOSGEN_TYPE_RPMH],
-	.num_ports = 1,
-	.offsets = { 0x7000, },
-	.config = &(struct qos_config) {
-		.prio = 2,
-		.urg_fwd = 1,
-	},
-};
-
 static struct qcom_icc_node qxm_ipa = {
 	.name = "qxm_ipa",
 	.id = MASTER_IPA,
 	.channels = 1,
 	.buswidth = 8,
 	.noc_ops = &qcom_qnoc4_ops,
-	.qosbox = &qxm_ipa_qos,
 	.num_links = 1,
 	.links = { SLAVE_A2NOC_SNOC },
 };
@@ -304,35 +293,14 @@ static struct qcom_icc_node srvc_aggre2_noc = {
 	.num_links = 0,
 };
 
-static struct qcom_icc_qosbox qnm_npu_qos = {
-	.regs = icc_qnoc_qos_regs[ICC_QNOC_QOSGEN_TYPE_RPMH],
-	.num_ports = 2,
-	.offsets = { 0xF000, 0x11000, },
-	.config = &(struct qos_config) {
-		.prio = 0,
-		.urg_fwd = 1,
-	},
-};
-
 static struct qcom_icc_node qnm_npu = {
 	.name = "qnm_npu",
 	.id = MASTER_NPU,
 	.channels = 2,
 	.buswidth = 32,
 	.noc_ops = &qcom_qnoc4_ops,
-	.qosbox = &qnm_npu_qos,
 	.num_links = 1,
 	.links = { SLAVE_CDSP_GEM_NOC },
-};
-
-static struct qcom_icc_qosbox qxm_npu_dsp_qos = {
-	.regs = icc_qnoc_qos_regs[ICC_QNOC_QOSGEN_TYPE_RPMH],
-	.num_ports = 1,
-	.offsets = { 0x10000, },
-	.config = &(struct qos_config) {
-		.prio = 0,
-		.urg_fwd = 1,
-	},
 };
 
 static struct qcom_icc_node qxm_npu_dsp = {
@@ -341,7 +309,6 @@ static struct qcom_icc_node qxm_npu_dsp = {
 	.channels = 1,
 	.buswidth = 8,
 	.noc_ops = &qcom_qnoc4_ops,
-	.qosbox = &qxm_npu_dsp_qos,
 	.num_links = 1,
 	.links = { SLAVE_CDSP_GEM_NOC },
 };

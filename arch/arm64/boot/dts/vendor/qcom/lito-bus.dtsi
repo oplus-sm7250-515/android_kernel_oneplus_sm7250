@@ -22,8 +22,7 @@
 		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
-	compute_noc: compute-noc@1700000 {
-		reg = <0x1700000 0x3d180>;
+	compute_noc: compute-noc {
 		compatible = "qcom,lito-compute_noc";
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
