@@ -1180,6 +1180,9 @@ static int mem_dump_probe(struct platform_device *pdev)
 {
 	int ret;
 
+	if (!qcom_scm_is_available())
+		return -EPROBE_DEFER;
+
 	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
 	if (ret < 0)
 		return ret;
