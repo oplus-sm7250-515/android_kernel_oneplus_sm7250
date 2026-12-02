@@ -1098,7 +1098,7 @@ static int a6xx_complete_rpmh_votes(struct adreno_device *adreno_dev,
 {
 	struct kgsl_device *device = KGSL_DEVICE(adreno_dev);
 	/* Number of TCS commands are increased to 10 from A650 family onwards */
-	int count = adreno_is_a650_family(adreno_dev) ?
+	int count = (adreno_is_a650_family(adreno_dev) && !adreno_is_a620(adreno_dev)) ?
 				ARRAY_SIZE(a6xx_rscc_tcsm_drv0_status_reglist) : 4;
 	int i, ret = 0;
 
