@@ -67,7 +67,7 @@
 		compatible = "qcom,kgsl-3d0", "qcom,kgsl-3d";
 		status = "ok";
 		reg = <0x3d00000 0x40000>, <0x3d61000 0x800>,
-			<0x3de0000 0x1000>, <0x3d8b000 0x2000>;
+			<0x3de0000 0x10000>, <0x3d8b000 0x2000>;
 		reg-names = "kgsl_3d0_reg_memory", "cx_dbgc", "rscc",
 				"isense_cntl";
 		interrupts = <0 300 IRQ_TYPE_LEVEL_HIGH>;
@@ -463,5 +463,21 @@
 
 		iommus = <&kgsl_smmu 0x5 0x400>;
 		qcom,iommu-dma = "disabled";
+	};
+};
+
+&{/reserved-memory} {
+	gpu_zap_mem: gpu_zap_region {
+		compatible = "shared-dma-pool";
+		no-map;
+		alloc-ranges = <0x0 0x80000000 0x0 0x40000000>;
+		alignment = <0x0 0x100000>;
+		size = <0x0 0x100000>;
+	};
+};
+
+&msm_gpu {
+	zap-shader {
+		memory-region = <&gpu_zap_mem>;
 	};
 };
