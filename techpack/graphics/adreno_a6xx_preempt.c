@@ -543,7 +543,7 @@ u32 a6xx_preemption_pre_ibsubmit(struct adreno_device *adreno_dev,
 		*cmds++ = upper_32_bits(gpuaddr);
 
 		/* Add a KMD post amble to clear the perf counters during preemption */
-		if (!adreno_dev->perfcounter) {
+		if (!adreno_dev->perfcounter && !adreno_is_a620(adreno_dev)) {
 			u64 kmd_postamble_addr = SCRATCH_POSTAMBLE_ADDR(KGSL_DEVICE(adreno_dev));
 			*cmds++ = cp_type7_packet(CP_SET_AMBLE, 3);
 			*cmds++ = lower_32_bits(kmd_postamble_addr);
@@ -737,7 +737,7 @@ int a6xx_preemption_init(struct adreno_device *adreno_dev)
 	 * KMD postamble pm4 packets. This should be in *device->scratch* so that userspace
 	 * cannot access it.
 	 */
-	if (!adreno_dev->perfcounter) {
+	if (!adreno_dev->perfcounter && !adreno_is_a620(adreno_dev)) {
 		u32 *postamble = device->scratch->hostptr + SCRATCH_POSTAMBLE_OFFSET;
 		u32 count = 0;
 
