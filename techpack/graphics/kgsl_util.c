@@ -12,6 +12,7 @@
 #include <linux/firmware.h>
 #include <linux/ktime.h>
 #include <linux/of_address.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/qcom_scm.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
@@ -108,6 +109,7 @@ int kgsl_scm_gpu_init_regs(struct device *dev, u32 gpu_req)
 int kgsl_zap_shader_load(struct device *dev, const char *name)
 {
 	struct device_node *np, *mem_np;
+	struct reserved_mem *rmem;
 	const struct firmware *fw;
 	void *mem_region = NULL;
 	phys_addr_t mem_phys;
@@ -128,7 +130,14 @@ int kgsl_zap_shader_load(struct device *dev, const char *name)
 		return -EINVAL;
 	}
 
-	ret = of_address_to_resource(mem_np, 0, &res);
+	rmem = of_reserved_mem_lookup(mem_np);
+	if (rmem) {
+		res.start = rmem->base;
+		res.end = rmem->base + rmem->size - 1;
+		ret = 0;
+	} else {
+		ret = of_address_to_resource(mem_np, 0, &res);
+	}
 	of_node_put(mem_np);
 	if (ret)
 		return ret;
