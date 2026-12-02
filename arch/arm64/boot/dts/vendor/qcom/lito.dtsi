@@ -458,6 +458,14 @@
 			size = <0x0 0x1000000>;
 		};
 
+		user_contig_mem: user_contig_region {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+			reusable;
+			alignment = <0x0 0x400000>;
+			size = <0x0 0x1000000>;
+		};
+
 		cdsp_sec_mem: cdsp_sec_regions@9f400000 {
 			compatible = "removed-dma-pool";
 			no-map;
@@ -1271,6 +1279,9 @@
 		reg = <0x82200000 0x2200000>;
 		reg-names = "secapp-region";
 		memory-region = <&qseecom_mem>;
+		qseecom_mem = <&qseecom_mem>;
+		qseecom_ta_mem = <&qseecom_ta_mem>;
+		user_contig_mem = <&user_contig_mem>;
 		qcom,hlos-num-ce-hw-instances = <1>;
 		qcom,hlos-ce-hw-instance = <0>;
 		qcom,qsee-ce-hw-instance = <0>;
@@ -1280,6 +1291,10 @@
 		qcom,fde-key-size;
 		qcom,commonlib64-loaded-by-uefi;
 		qcom,qsee-reentrancy-support = <2>;
+	};
+
+	qtee_shmbridge {
+		compatible = "qcom,tee-shared-memory-bridge";
 	};
 
 	qcom_smcinvoke: smcinvoke@82200000 {
