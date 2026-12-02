@@ -1307,7 +1307,7 @@ int adreno_device_probe(struct platform_device *pdev,
 	 * Support VBOs on hardware where HLOS has access to PRR registers
 	 * configuration.
 	 */
-	if (!adreno_is_a650(adreno_dev))
+	if (!adreno_is_a650(adreno_dev) && !adreno_is_a620(adreno_dev))
 		kgsl_mmu_set_feature(device, KGSL_MMU_SUPPORT_VBO);
 
 	if (adreno_preemption_enable)
